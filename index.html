@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 <!-- //////////////////////////////////////////////////////////////////////////////// -->
@@ -60,10 +59,16 @@
 <script>
   // Function to calculate and display word count for a specified section
   function displayWordCount(sectionId, outputId) {
-    // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
+    // Get the section (return 0 if it doesn't exist)
+    const section = document.getElementById(sectionId);
+    if (!section) return 0;
+    // Only count the paragraph text (skips headings, equations and captions)
+    let text = "";
+    section.querySelectorAll("p").forEach(function (p) {
+      text += " " + p.textContent;
+    });
     // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
+    const wordArray = text.trim().split(/\s+/).filter(function (w) { return w.length > 0; });
     // Count the words
     const wordCount = wordArray.length;
     // Return the word count for summing purposes
@@ -71,16 +76,18 @@
   }
   // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
+    // Sections included in the word count (References are left out)
+    const sections = ["abstract", "introduction", "theory", "methods", "results", "discussion", "conclusion"];
     // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
+    let totalWordCount = 0;
+    sections.forEach(function (id) {
+      totalWordCount += displayWordCount(id);
+    });
     // Display the total word count
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+  // Run the function when the page loads (addEventListener so it doesn't replace the last-updated loader)
+  window.addEventListener("load", displayTotalWordCount);
 </script>
 
 <html lang="en">
@@ -278,15 +285,15 @@
     P(F)=1-(1-p)^n
     \]
 
-    <p>where *p* represents the probability of an individual component failing and *n* represents the number of components.</p>
+    <p>where <i>p</i> represents the probability of an individual component failing and <i>n</i> represents the number of components.</p>
 
-    <p>This equation can be used to understand how individual failures can become more likely as a system becomes more complex. Therefore, the inevitability of failure described by Murphy's Law can be explained by cumulative probability in part (Heckert et al., 2002).</p>
+    <p>This equation can be used to understand how individual failures can become more likely as a system becomes more complex. Therefore, the inevitability of failure described by Murphy's Law can be explained by cumulative probability in part (<a href="#ref-heckert2002">Heckert et al., 2002</a>).</p>
 
     <h3>2.2 Chaos Theory and Nonlinear Systems</h3>
 
-    <p>Chaos Theory investigates how deterministic systems can produce unpredictable behaviour. Nonlinear systems are sensitive to changes in their initial conditions, which means that even very small differences can produce significantly different outcomes over time (Strogatz, 2024).</p>
+    <p>Chaos Theory investigates how deterministic systems can produce unpredictable behaviour. Nonlinear systems are sensitive to changes in their initial conditions, which means that even very small differences can produce significantly different outcomes over time (<a href="#ref-strogatz2024">Strogatz, 2024</a>).</p>
 
-    <p>Lorenz (1963) proved this through three nonlinear differential equations, which he used to represent atmospheric convections in his own work.</p>
+    <p><a href="#ref-lorenz1963">Lorenz (1963)</a> proved this through three nonlinear differential equations, which he used to represent atmospheric convections in his own work.</p>
 
     <p>The Lorenz equations are:</p>
 
@@ -308,13 +315,13 @@
 
     <p>Statisical analysis allows patterns to be identified within systems. These patterns may be determined to understand why a system behaves the way it does.</p>
 
-    <p>An example of where this method was used is Abraham Wald's investigation of aircraft damage during the Second World War. Many specialists recomennded that the areas of military planes which needed to be reinforced were the areas with high bullet exposure, upon examination of returning planes. However, Wald (1943) identified an issue with this theory. He explained that the aircrafts which returned were the surviving ones. And if they returned, regardless of how damaged they were, it is safe to assume that they are protected well enough during battle. It then makes sense to conclude at the idea that the planes which did not survive were the ones shot in all the other areas, because the failure of their return relied on the fact that they had been hit where most vulnerable and therefore, too damaged to survive.</p>
+    <p>An example of where this method was used is Abraham Wald's investigation of aircraft damage during the Second World War. Many specialists recomennded that the areas of military planes which needed to be reinforced were the areas with high bullet exposure, upon examination of returning planes. However, <a href="#ref-wald1943">Wald (1943)</a> identified an issue with this theory. He explained that the aircrafts which returned were the surviving ones. And if they returned, regardless of how damaged they were, it is safe to assume that they are protected well enough during battle. It then makes sense to conclude at the idea that the planes which did not survive were the ones shot in all the other areas, because the failure of their return relied on the fact that they had been hit where most vulnerable and therefore, too damaged to survive.</p>
 
     <img src="images/Survivorship-bias.svg.webp" alt="Illustration of survivorship bias in WWII aircraft">
 
     <figcaption>
     Figure 1. Illustration of survivorship bias in WWII aircraft.
-    Source: Wikipedia (n.d.).
+    Source: <a href="#ref-wikipedia">Wikipedia (n.d.)</a>.
     </figcaption>
 
     <p>It can be reasoned that conclusions are often distorted because observations exclude outcomes which were not successful. Wald's work proves that statisitcal patterns should not be based upon data which is directly available but through interpretation of potentially missing information affecting a system.</p>
@@ -361,7 +368,7 @@
 
     <ul class="references">
 
-    <li>
+    <li id="ref-heckert2002">
         Heckert, N.A., Filliben, J.J., Croarkin, C.M., Hembree, B.,
         Guthrie, W.F., Tobias, P. and Prinz, J. (2002).
         <i>NIST/SEMATECH e-Handbook of Statistical Methods</i>.
@@ -371,7 +378,7 @@
            target="_blank">NIST/SEMATECH Engineering Statistics Handbook</a>.
     </li>
 
-    <li>
+    <li id="ref-lorenz1963">
         Lorenz, E.N. (1963).
         'Deterministic nonperiodic flow'.
         <i>Journal of the Atmospheric Sciences</i>, 20(2), pp. 130–141.
@@ -379,7 +386,7 @@
                 target="_blank">10.1175/1520-0469(1963)020&lt;0130:DNF&gt;2.0.CO;2</a>.
     </li>
 
-    <li>
+    <li id="ref-strogatz2024">
         Strogatz, S.H. (2024).
         <i>Nonlinear Dynamics and Chaos: With Applications to Physics,
         Biology, Chemistry, and Engineering</i>.
@@ -389,7 +396,7 @@
            target="_blank">CRC Press – Nonlinear Dynamics and Chaos</a>.
     </li>
 
-    <li>
+    <li id="ref-wald1943">
         Wald, A. (1943).
         <i>A Method of Estimating Plane Vulnerability Based on Damage
         of Survivors</i>.
@@ -400,7 +407,7 @@
            target="_blank">Google Books – Original research report</a>.
     </li>
 
-    <li>
+    <li id="ref-wikipedia">
         Wikipedia contributors (n.d.).
         <i>Survivorship bias</i>.
         Wikipedia.
@@ -415,6 +422,8 @@
 
 </body>
 </html>
+
+  
 
       
 
