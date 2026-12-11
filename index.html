@@ -76,15 +76,15 @@
   }
   // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
-    // Sections included in the word count (References are left out)
-    const sections = ["abstract", "introduction", "theory", "methods", "results", "discussion", "conclusion"];
+    // Sections included in the word count (Abstract and References are left out)
+    const sections = ["introduction", "theory", "methods", "results", "discussion", "conclusion"];
     // Calculate the sum of all selected sections
     let totalWordCount = 0;
     sections.forEach(function (id) {
       totalWordCount += displayWordCount(id);
     });
     // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    document.getElementById("totalWordCount").innerText = `Word count (excluding abstract and references): ${totalWordCount}`;
   }
   // Run the function when the page loads (addEventListener so it doesn't replace the last-updated loader)
   window.addEventListener("load", displayTotalWordCount);
@@ -265,7 +265,7 @@
   <section id="introduction">
     <h2>Introduction</h2>
 
-    <p> Murphy's Law is most commonly referred to through the saying, "anything that can go wrong will go wrong", and it describes how failure is not just a probability but actually a certainity. While it is usually used lightly to dismiss any hope for success, there is an interesting underlying question it introduces for investigation: can the unpredictability of failure be explained through mathematical and physical principles? This investigation uses probability theory, chaos theory, and statistical analysis to explore if the saying may have an element of truth to it. By examining the likelihood of failure in general settings and understanding statistical patterns, the research can be emulated to understand why this conclusion was made.</p>
+    <p> Murphy's Law is most commonly referred to through the saying, "anything that can go wrong will go wrong", and it describes how failure is not just a probability but actually a certainity. While it is usually used lightly to dismiss any hope for success, there is an interesting underlying question it introduces for investigation: can the unpredictability of failure be explained through mathematical and physical principles? This investigation uses probability theory, chaos theory, and statistical analysis to explore if the saying may have an element of truth to it.</p>
   </section>
 
   <section id="theory">
@@ -313,36 +313,32 @@
 
     <h3>Statistical Analysis and Survivorship Bias</h3>
 
-    <p>Statisical analysis allows patterns to be identified within systems. These patterns may be determined to understand why a system behaves the way it does.</p>
+    <p>Statisical analysis allows patterns to be identified within systems.</p>
 
     <p>An example of where this method was used is Abraham Wald's investigation of aircraft damage during the Second World War. Many specialists recomennded that the areas of military planes which needed to be reinforced were the areas with high bullet exposure, upon examination of returning planes. However, <a href="#ref-wald1943">Wald (1943)</a> identified an issue with this theory. He explained that the aircrafts which returned were the surviving ones. And if they returned, regardless of how damaged they were, it is safe to assume that they are protected well enough during battle. It then makes sense to conclude at the idea that the planes which did not survive were the ones shot in all the other areas, because the failure of their return relied on the fact that they had been hit where most vulnerable and therefore, too damaged to survive.</p>
 
-    <img src="images/Survivor" alt="Illustration of survivorship bias in WWII aircraft">
+    <img src="images/Survivorship-bias.svg.webp" alt="Illustration of survivorship bias in WWII aircraft">
 
     <figcaption>
     Figure 1. Illustration of survivorship bias in WWII aircraft.
     Source: <a href="#ref-wikipedia">Wikipedia (n.d.)</a>.
     </figcaption>
-
-    <p>It can be reasoned that conclusions are often distorted because observations exclude outcomes which were not successful. Wald's work proves that statisitcal patterns should not be based upon data which is directly available but through interpretation of potentially missing information affecting a system.</p>
   </section>
 
   <section id="methods">
     <h2>Methods</h2>
 
-    <p>Probability theory is explored through calculations involving independent component failures, the methods which are particularly favoured in this article are based on NIST/SEMATECH Engineering Statistics Handbook guidelines. Chaos theory is investigated through Lorenz equations as determined by Edward Lorenz. And Wald's aircraft vulnerability investigation is used to demonstrate how statistical interpretation can influence the outlook on physical failures. These three approaches combined allows for ample exploration, including suggested capabilities, limitations, and relevance to the thesis presented in this article.</p>
+    <p>Probability theory is explored through calculations involving independent component failures, the methods which are particularly favoured in this article are based on NIST/SEMATECH Engineering Statistics Handbook guidelines. Chaos theory is investigated through Lorenz equations as determined by Edward Lorenz. And Wald's aircraft vulnerability investigation is used to demonstrate how statistical interpretation can influence the outlook on physical failures.</p>
   </section>
 
   <section id="results">
     <h2>Results</h2>
 
-    <p>The probability calculations demonstrate that the likelihood of at least one failure increases as the number of components increase within a complex integrated system. This remains true even if the chance of each individual failure is low. This shows that complex systems provide more opportunities for failure and most real life scenarios where Murphy's Law is applied is the consequence of several cumulative life events.</p>
+    <p>The probability calculations demonstrate that the likelihood of at least one failure increases as the number of components increase within a complex integrated system.</p>
 
-    <p>The examination of Lorenz/s equations determines that deterministic systems are extremely sensitive. Slightest differences in initial conditioms can lead to very different outcomes. This means that it is difficult to judge the accuracy of long-term predicitions, such as the overall success one may achieve in their life.</p>
+    <p>The examination of Lorenz/s equations determines that deterministic systems are extremely sensitive. Slightest differences in initial conditioms can lead to very different outcomes.</p>
 
     <p>Finally, Wald's investigation demonstrates that statistical analysis can often overlook pieces of information because they are not inherently evident upon observation. The exclusion of this information can damage the accuracy of gauging where the failure is rooted in.</p>
-
-    <p>When all these ideas are combined, the evidence suggets that failures arise through cumulative events, nonlinear behavious, and limitations in statistical data.</p>
   </section>
 
   <section id="discussion">
@@ -350,11 +346,11 @@
 
     <p>These findings provide several explanations for the apparent inevitability of failure encapsulated by Murphy's Law. The increased likelihood of overall failure as a system grows more complex explains why certain life events may result in an unfavourable outcome; events do not fail because of a single mistake but rather due to several previous events going disfavourably.</p>
 
-    <p>Chaos theory shows that failure may not always be predictable, even when the underlying system follows the deterministic equations. For example, two people may follow almost identical paths in life and still end up with differing levels of success due to very miniscule personal choices made. However, while failure may not be predicted accurately, it does not mean that multiple different paths cannot lead to similar levels of percieved success.</p>
+    <p>Chaos theory shows that failure may not always be predictable, even when the underlying system follows the deterministic equations. For example, two people may follow almost identical paths in life and still end up with differing levels of success due to very miniscule personal choices made.</p>
 
     <p>Wald's investigation proves the importance of understanding the source of statistical data when observing. Patterns of failure can be misleading when only successful outcomes are included in the analysis. This suggests that Murphy's Law may be based on selective observations of failure rather than it actually being a truthful statement in itself.</p>
 
-    <p>Of course, the theoretical approach taken in this investigation has limitations. Probability calculations depend on assumptions on individual failures. Chaos theory is applied particularly to nonlinear dynamic systems and cannot reflect every aspect of a physical situation. And statistical analysis is heavily reliant on the quality and quantity of data available. All three theories cannot be used to fully emulate a situation of a person's life. Although these ideas may begin to explain why failures occur in physical systems, they do not fully establish that failure is truly inevitable. This is even more true considering that the baseline for the idea of failing is abstract and there is no widely-accepted level to describe it; every case is individual.</p>
+    <p>Of course, the theoretical approach taken in this investigation has limitations. Probability calculations depend on assumptions on individual failures. Chaos theory is applied particularly to nonlinear dynamic systems and cannot reflect every aspect of a physical situation. And statistical analysis is heavily reliant on the quality and quantity of data available. Although these ideas may begin to explain why failures occur in physical systems, they do not fully establish that failure is truly inevitable.</p>
   </section>
 
   <section id="conclusion">
@@ -404,7 +400,7 @@
         Applied Mathematics Panel, National Defense Research Committee.
         Available at:
         <a href="https://lru.praxis.dk/Lru/microsites/virksomhederiundervisningen/novo_materiale/9-A%20method%20of%20estimating%20plane%20vulnerability%20....pdf"
-           target="_blank">Google Books – Original research report</a>.
+           target="_blank">Original research report (PDF)</a>.
     </li>
 
     <li id="ref-wikipedia">
